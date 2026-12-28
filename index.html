@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<title>Magic Data · Work Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1F232B;--card:#2B2F39;--ink:#F3F4F6;--muted:#AEB4C0;--line:#3F4552;--field:#353A46;--brand:#D94300;--accent:#FF7A3D;--brand-soft:#4A2F27;--ok:#5BDD7E;--ok-soft:#1F4030;--warn:#FFC45C;--warn-soft:#483A1E;--bad:#FF9A90;--bad-soft:#51292B;--violet:#C3C9F5;--violet-soft:#3A3F5C;--gray-soft:#3B404D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:#2B2F39;border-bottom:3px solid #FF4D00;color:#fff;padding:18px 16px;position:relative;overflow:hidden}
+
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}.wide .wrap{max-width:1120px}
+.logo{display:flex;gap:12px;align-items:center}.logo i{width:40px;height:40px;border-radius:11px;font-style:normal;background:var(--brand);display:grid;place-items:center;font:700 15px Inter}.logo b{display:block;color:#fff;font-size:17px;line-height:1.3}.logo span{font-size:13px;opacity:.85}
+main{margin-top:18px;position:relative;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.av{width:48px;height:48px;border-radius:50%;background:var(--brand-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+h1,h2{margin:0;font-size:18px}h2{font-size:16px}.lab{font-size:13px;font-weight:600;color:var(--muted)}.mut{color:var(--muted);font-size:13.5px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--gray-soft);color:var(--muted);white-space:nowrap}
+.c-blue{background:var(--brand-soft);color:var(--accent)}.c-ok{background:var(--ok-soft);color:var(--ok)}.c-warn{background:var(--warn-soft);color:var(--warn)}.c-bad{background:var(--bad-soft);color:var(--bad)}.c-vio{background:var(--violet-soft);color:var(--violet)}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}.tabs button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font:600 14px Inter;color:var(--muted);cursor:pointer}.tabs button.on{background:var(--brand);color:#fff}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.bar{height:9px;border-radius:9px;background:var(--gray-soft);overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;background:#FF4D00;border-radius:9px}.bar i.full{background:var(--ok)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.st div{background:var(--bg);border-radius:10px;padding:10px 12px}.st b{display:block;font-size:17px}.st span{font-size:12.5px;color:var(--muted)}
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px}input,select{width:100%;font:500 16px Inter;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}input:focus,select:focus,button:focus-visible{outline:2px solid #FF7A3D;outline-offset:1px}
+.btn{border:0;border-radius:10px;background:var(--brand);color:#fff;font:600 15px Inter;padding:11px 18px;cursor:pointer}.btn.full{width:100%;margin-top:18px}.btn.sec{background:var(--gray-soft);color:var(--ink);box-shadow:inset 0 0 0 1px #566070}.btn.red{background:var(--bad-soft);color:var(--bad)}.btn.sm{padding:6px 12px;font-size:13.5px}.btn:disabled{opacity:.55;cursor:wait}.link{border:0;background:none;color:var(--muted);font:500 13.5px Inter;cursor:pointer;padding:4px}
+.t{border-top:1px solid var(--line);padding:13px 0}.t:first-of-type{border-top:0}.t .n{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}tr.cl{cursor:pointer}tr.cl:hover td{background:#353A46}.nm{max-width:260px;overflow-wrap:anywhere}
+.mini{height:6px;width:110px;background:var(--gray-soft);border-radius:6px;overflow:hidden;margin-top:5px}.mini i{display:block;height:100%;background:#FF4D00}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:10px 13px;margin-top:14px;font-weight:500}.note{background:var(--card);border-left:3px solid #FF4D00;color:var(--ink);border-radius:10px;padding:12px 14px;font-size:14px}
+dialog{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(620px,calc(100vw - 24px));max-height:88vh;color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.65)}
+.log{border-left:2px solid var(--line);margin:14px 0 0 6px;padding-left:16px}.log div{margin-bottom:13px;position:relative}.log div:before{content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border-radius:50%;background:#FF4D00}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#F3F4F6;color:#1F232B;border-radius:10px;padding:11px 18px;font-weight:500;max-width:90vw;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header><div class="wrap logo"><i>MD</i><div><b>Magic Data</b><span>Bengali · Work Portal</span></div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+const API = window.PORTAL_API || 'https://script.google.com/macros/s/AKfycbyEDPiKtYFU-iz_HOuv6L1GIASdBj9AWabtRqlws_zRjNw1MLsnmus210gGUdPRTk6qEA/exec';
+const $ = (s, r = document) => r.querySelector(s), app = $('#app'), dlg = $('#dlg');
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private window */ } } };
+let token = store.get('mdp_token'), dev = store.get('mdp_dev'); if (!dev) { dev = 'Browser ' + Math.random().toString(36).slice(2, 8).toUpperCase(); store.set('mdp_dev', dev); }
+let user = null, tab = 'today', data = null, people = [];
+const TZ = 'Asia/Dhaka', fmt = (o) => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, ...o });
+const when = (iso) => iso ? fmt({ day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso)) : '';
+const dur = (s) => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + 'h ' + m + 'm' : m ? m + 'm ' + s % 60 + 's' : s + 's'; };
+const STAT = { Working: ['c-blue', 'Working'], Finished: ['c-warn', 'Finished, waiting for check'], Submitted: ['c-ok', 'Submitted'], Verified: ['c-ok', 'Verified'], Rework: ['c-bad', 'Rework'], Released: ['', 'No owner'] };
+const chip = (s) => { const x = STAT[s] || ['', s]; return `<span class="chip ${x[0]}">${esc(x[1])}</span>`; };
+function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, 4200); }
+async function call(action, d = {}) {
+  let j; try { const r = await fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token, device: dev, ...d }) }); j = await r.json(); } catch (e) { throw new Error('No connection to the portal. Check the internet and try again.'); }
+  if (!j.ok) { if (j.code === 'auth') { token = null; store.set('mdp_token', null); login(j.error); } throw new Error(j.error); } return j;
+}
+const busy = async (b, f) => { if (b) b.disabled = true; try { return await f(); } catch (e) { toast(e.message); } finally { if (b) b.disabled = false; } };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const f = acts[b.dataset.do]; if (f) busy(b.tagName === 'BUTTON' ? b : null, () => f(b.dataset, b)); });
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+/* ---- sign in ---- */
+function login(msg) {
+  document.body.classList.remove('wide'); user = null;
+  app.innerHTML = `<form class="card" id="lf"><h1>Sign in</h1><div class="mut">Use the ID and PIN your Admin gave you.</div><label for="i">Employee ID</label><input id="i" autocomplete="username" autocapitalize="characters" required><label for="p">PIN</label><input id="p" type="password" inputmode="numeric" autocomplete="current-password" required>${msg ? `<div class="err">${esc(msg)}</div>` : ''}<button class="btn full">Sign in</button></form><div class="note">Never share your PIN. Every task you open is saved under your name.</div><p class="mut" style="text-align:center;margin-top:18px">Internal team portal. Not an official Magic Data website.</p>`;
+  $('#lf').onsubmit = (e) => { e.preventDefault(); const b = $('#lf button'); b.disabled = true; call('login', { id: $('#i').value, pin: $('#p').value }).then((j) => { token = j.token; store.set('mdp_token', token); user = j.user; tab = user.role === 'Admin' ? 'team' : 'today'; load(); }).catch((x) => login(x.message)); };
+}
+function idCard() { return `<div class="card row sp"><div class="row"><div class="av">${esc(user.name[0])}</div><div><h1>${esc(user.name)}</h1><span class="chip c-blue">ID ${esc(user.id)}</span> <span class="chip c-vio">${esc({ TR: 'Transcriber · TR', QA: 'Checker · QA' }[user.role] || user.role)}</span></div></div><div><button class="link" data-do="pin">Change PIN</button><button class="link" data-do="out">Sign out</button></div></div>`; }
+const tabs = (l) => `<div class="tabs">${l.map(([k, t]) => `<button data-do="tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+
+/* ---- employee ---- */
+const taskRow = (t) => `<div class="t"><div class="row sp"><span class="n">${esc(t.audio || t.key)}</span>${chip(t.status)}</div><div class="mut">Task ${esc(t.taskItemId)} · ${esc(t.stage)} · Batch ${esc(t.batch)}<br>${t.saves ? `${dur(t.valid)} valid audio · ${t.segments} segments · last saved ${when(t.lastSaveAt)}` : `Started ${when(t.claimedAt)}, nothing saved yet`}</div>${(t.status === 'Working' || t.status === 'Rework') && t.saves ? `<button class="btn sec sm" style="margin-top:9px" data-do="finish" data-key="${esc(t.key)}">I finished this task</button>` : ''}</div>`;
+function employee() {
+  const d = data, open = d.tasks.filter((t) => !['Submitted', 'Verified'].includes(t.status)), all = tab === 'all', x = all ? d.all : d.today, tg = d.user.target * 60, pct = tg ? Math.min(100, d.today.sec / tg * 100) : 0;
+  const doneToday = d.tasks.filter((t) => ['Submitted', 'Verified'].includes(t.status) && t.doneAt && new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(t.doneAt)) === d.date);
+  app.innerHTML = idCard() + tabs([['today', 'Today'], ['all', 'All time']]) +
+    `<div class="card"><div class="row sp"><span class="lab">${all ? 'All time' : "Today's progress"}</span><span class="lab">${all ? '' : esc(fmt({ day: 'numeric', month: 'short' }).format(new Date()))}</span></div><div><span class="big">${dur(x.sec)}</span> <span class="mut">${!all && tg ? '/ ' + dur(tg) + ' audio target' : 'valid audio'}</span></div>${!all && tg ? `<div class="bar"><i class="${pct >= 100 ? 'full' : ''}" style="width:${pct}%"></i></div><div class="mut">${pct >= 100 ? "Today's target is done." : dur(tg - d.today.sec) + " left to reach today's target."}</div>` : ''}<div class="st"><div><span>Tasks done</span><b>${x.tasks}</b></div><div><span>This month</span><b>${dur(d.month.sec)}</b></div><div><span>Open tasks</span><b>${open.length}</b></div></div></div>` +
+    (open.length ? `<div class="card"><h2>Open tasks</h2>${open.map(taskRow).join('')}</div>` : '') +
+    `<div class="card"><div class="row sp"><h2>${all ? 'Finished tasks' : 'Done today'}</h2><button class="link" data-do="load">Refresh</button></div>${(all ? d.tasks.filter((t) => ['Submitted', 'Verified'].includes(t.status)) : doneToday).map(taskRow).join('') || '<p class="mut">Nothing here yet.</p>'}</div>` +
+    `<div class="note">You do not type any numbers here. They come from Magic Data by themselves when you save or submit with the script on. To start a task, open it on Magic Data and press <b>Claim this task</b>.</div>`;
+}
+
+/* ---- admin ---- */
+const ADM = [['team', 'Team'], ['tasks', 'Tasks'], ['alerts', 'Alerts'], ['people', 'People']];
+let filt = { q: '', status: '', owner: '' }, range = { from: '', to: '' };
+async function admin() {
+  document.body.classList.add('wide'); const o = await call('overview', range); people = o.people; if (!range.from) range = { from: o.date, to: o.date };
+  const head = idCard() + tabs(ADM.map(([k, t]) => [k, t + (k === 'alerts' && o.alerts ? ` (${o.alerts})` : '')])); let body = '';
+  if (tab === 'team') {
+    body = `<div class="card"><div class="row sp"><h2>Team progress</h2><div class="row"><input type="date" id="f" style="width:auto" aria-label="From" value="${range.from}"><span class="mut">to</span><input type="date" id="t" style="width:auto" aria-label="To" value="${range.to}"><button class="btn sec sm" data-do="range">Show</button><button class="btn sec sm" data-do="csv">Download</button></div></div><div class="st" style="margin-bottom:12px"><div><span>Valid audio</span><b>${dur(o.people.reduce((a, p) => a + p.sec, 0))}</b></div><div><span>Waiting for your check</span><b>${o.waiting + o.submitted}</b></div><div><span>Open alerts</span><b>${o.alerts}</b></div></div><div class="tw"><table><tr><th>Person</th><th>Role</th><th class="r">Valid audio</th><th>${range.from === range.to ? 'Daily target' : ''}</th><th class="r">Tasks done</th><th class="r">Open</th><th>Last sign in</th></tr>${o.people.map((p) => `<tr class="cl" data-do="who" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b><br><span class="mut">${esc(p.id)}${p.active ? '' : ' · off'}</span></td><td>${esc(p.role)}</td><td class="r">${dur(p.sec)}</td><td>${range.from === range.to && p.target ? `<span class="mut">${Math.round(p.sec / p.target / 60 * 100)}% of ${p.target}m</span><div class="mini"><i style="width:${Math.min(100, p.sec / p.target / .6)}%"></i></div>` : ''}</td><td class="r">${p.tasks}</td><td class="r">${p.open}</td><td class="mut">${when(p.seen) || 'never'}</td></tr>`).join('') || '<tr><td colspan="7" class="mut">Add your first person in the People tab.</td></tr>'}</table></div></div>`;
+  } else if (tab === 'tasks') {
+    const r = await call('tasks', filt);
+    body = `<div class="card"><h2>Who did which task</h2><form id="tf" class="row" style="margin:12px 0"><input id="q" style="flex:2;min-width:200px;width:auto" aria-label="Search" placeholder="Audio name, task ID, person or batch" value="${esc(filt.q)}"><select id="fs" style="flex:1;min-width:150px;width:auto" aria-label="Status"><option value="">All statuses</option>${Object.keys(STAT).map((s) => `<option ${filt.status === s ? 'selected' : ''} value="${s}">${esc(STAT[s][1])}</option>`).join('')}</select><select id="fo" style="flex:1;min-width:150px;width:auto" aria-label="Person"><option value="">Everyone</option>${people.map((p) => `<option ${filt.owner === p.id ? 'selected' : ''} value="${esc(p.id)}">${esc(p.name)} (${esc(p.id)})</option>`).join('')}</select><button class="btn sm">Search</button></form><div class="mut">${r.total} task${r.total === 1 ? '' : 's'}${r.total > 200 ? ', newest 200 shown' : ''}. Click a task to see its full history.</div><div class="tw"><table><tr><th>Audio</th><th>Stage</th><th>Owner</th><th>Status</th><th class="r">Valid audio</th><th class="r">Changed</th><th>Last saved</th></tr>${r.tasks.map((t) => `<tr class="cl" data-do="open" data-key="${esc(t.key)}"><td class="nm"><b>${esc(t.audio)}</b><br><span class="mut">Task ${esc(t.taskItemId)} · ${esc(t.batch)}</span></td><td>${esc(t.stage)}</td><td>${t.owner ? esc(t.ownerName) + `<br><span class="mut">${esc(t.owner)}</span>` : '<span class="mut">nobody</span>'}</td><td>${chip(t.status)}</td><td class="r">${dur(t.valid)}</td><td class="r">${t.changed == null ? '' : t.changed + ' / ' + t.segments}</td><td class="mut">${when(t.lastSaveAt)}</td></tr>`).join('')}</table></div></div>`;
+  } else if (tab === 'alerts') {
+    const r = await call('alerts');
+    body = `<div class="card"><div class="row sp"><h2>Alerts</h2><button class="btn sec sm" data-do="chk">Check the log for edits</button></div>${r.alerts.map((a) => `<div class="t"><div class="row sp"><span class="n">${esc(a.type)}</span><span class="mut">${when(a.time)}</span></div><div class="mut">${esc(a.name)} (${esc(a.id)})${a.audio ? ' · ' + esc(a.audio) : ''}<br>${esc(a.details)}</div><div class="row" style="margin-top:8px">${a.key ? `<button class="btn sec sm" data-do="open" data-key="${esc(a.key)}">See task</button>` : ''}<button class="btn sec sm" data-do="res" data-row="${a.row}" data-time="${esc(a.time)}">Checked, close</button></div></div>`).join('') || '<p class="mut">No open alerts.</p>'}</div>`;
+  } else {
+    const r = await call('employees'), sel = (v) => ['TR', 'QA', 'TR+QA', 'Admin'].map((x) => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+    body = `<div class="card"><h2>Add a person</h2><form id="af" class="row" style="align-items:flex-end"><div style="flex:1;min-width:110px"><label for="a1">ID</label><input id="a1" placeholder="E01" required></div><div style="flex:2;min-width:160px"><label for="a2">Name</label><input id="a2" required></div><div style="flex:1;min-width:110px"><label for="a3">Role</label><select id="a3">${sel('TR')}</select></div><div style="flex:1;min-width:130px"><label for="a4">Target (min a day)</label><input id="a4" type="number" min="0" value="30"></div><button class="btn">Add</button></form></div><div class="card"><h2>People</h2><div class="tw"><table><tr><th>Person</th><th>Role</th><th>Target (min a day)</th><th>Last sign in</th><th></th></tr>${r.employees.map((p) => `<tr><td><b>${esc(p.name)}</b><br><span class="mut">${esc(p.id)}</span></td><td><select data-id="${esc(p.id)}" class="er" aria-label="Role of ${esc(p.name)}" style="width:auto;padding:7px 9px;font-size:14px">${sel(p.role)}</select></td><td><input data-id="${esc(p.id)}" class="et" aria-label="Target of ${esc(p.name)}" type="number" min="0" value="${p.target}" style="width:88px;padding:7px 9px;font-size:14px"></td><td class="mut">${when(p.seen) || 'never'}</td><td><div class="row"><button class="btn sec sm" data-do="rpin" data-id="${esc(p.id)}">New PIN</button><button class="btn sm ${p.active ? 'red' : 'sec'}" data-do="act" data-id="${esc(p.id)}" data-v="${p.active ? '' : '1'}">${p.active ? 'Turn off' : 'Turn on'}</button></div></td></tr>`).join('')}</table></div></div>`;
+  }
+  app.innerHTML = head + body;
+  const tf = $('#tf'); if (tf) tf.onsubmit = (e) => { e.preventDefault(); filt = { q: $('#q').value, status: $('#fs').value, owner: $('#fo').value }; load(); };
+  const af = $('#af'); if (af) af.onsubmit = (e) => { e.preventDefault(); busy($('button', af), async () => { const r = await call('addEmployee', { id: $('#a1').value, name: $('#a2').value, role: $('#a3').value, target: $('#a4').value }); showPin(r); await load(); }); };
+  document.querySelectorAll('.er').forEach((s) => { s.onchange = () => busy(s, async () => { await call('updateEmployee', { id: s.dataset.id, role: s.value }); toast('Role saved'); }); });
+  document.querySelectorAll('.et').forEach((s) => { s.onchange = () => busy(s, async () => { await call('updateEmployee', { id: s.dataset.id, target: s.value }); toast('Target saved'); }); });
+}
+const pop = (h) => { dlg.innerHTML = h + '<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn sec" data-do="close">Close</button></div>'; if (!dlg.open) dlg.showModal(); };
+const showPin = (r) => pop(`<h1>PIN for ${esc(r.id)}</h1><div class="big" style="margin:14px 0">${esc(r.pin)}</div><div class="mut">Give it only to this person. It is not shown again.</div>`);
+async function openTask(key) {
+  const r = await call('history', { key }), t = r.task; if (!t) return toast('Task not found');
+  const det = (s) => { try { return Object.entries(JSON.parse(s)).filter(([k, v]) => v !== '' && v != null && k !== 'was' && k !== 'now').map(([k, v]) => ({ validSec: 'valid audio', from: 'from', to: 'to', reason: 'reason', segments: 'segments', changed: 'changed', ai: 'by AI script', taskItemId: 'task', magicLogin: 'Magic login', stage: 'stage' }[k] || k) + ': ' + (k === 'validSec' ? dur(v) : v)).join(' · '); } catch (e) { return ''; } };
+  pop(`<div class="row sp"><h1 class="nm" style="max-width:420px">${esc(t.audio)}</h1>${chip(t.status)}</div><div class="mut">Task ${esc(t.taskItemId)} · ${esc(t.stage)} · ${esc(t.project)} · Batch ${esc(t.batch)}</div><div class="st"><div><span>Owner</span><b>${t.owner ? esc(t.ownerName) + ' (' + esc(t.owner) + ')' : 'nobody'}</b></div><div><span>Valid audio</span><b>${dur(t.valid)}</b></div><div><span>Segments changed</span><b>${t.changed == null ? 'not known' : t.changed + ' of ' + t.segments}</b></div></div><div class="row" style="margin-top:14px">${t.owner && t.saves && t.status !== 'Verified' ? `<button class="btn sm" data-do="ver" data-key="${esc(key)}">Verify</button>` : ''}${t.owner && ['Submitted', 'Verified', 'Finished'].includes(t.status) ? `<button class="btn sec sm" data-do="reo" data-key="${esc(key)}">Send back for rework</button>` : ''}</div>
+  <form id="mv" class="row" style="align-items:flex-end;margin-top:6px"><div style="flex:1;min-width:150px"><label for="m1">Move to</label><select id="m1"><option value="">Nobody (release)</option>${people.filter((p) => p.active && p.id !== t.owner).map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.id)})</option>`).join('')}</select></div><div style="flex:2;min-width:170px"><label for="m2">Reason (is saved)</label><input id="m2" required></div><button class="btn sec">Change owner</button></form>
+  <h2 style="margin-top:20px">Full history</h2><div class="log">${r.log.slice().reverse().map((l) => `<div><b>${esc(l.action)}</b> by ${esc(l.name)} (${esc(l.id)})<br><span class="mut">${when(l.time)} · ${esc(l.device)}${det(l.details) ? '<br>' + esc(det(l.details)) : ''}</span></div>`).join('') || '<span class="mut">No entries.</span>'}</div>`);
+  $('#mv').onsubmit = (e) => { e.preventDefault(); busy($('#mv button'), async () => { await call('transfer', { key, to: $('#m1').value, reason: $('#m2').value }); toast('Owner changed'); await openTask(key); load(); }); };
+}
+const acts = {
+  tab: (d) => { tab = d.k; return user.role === 'Admin' ? load() : employee(); }, load: () => load(), close: () => dlg.close(),
+  out: async () => { try { await call('logout'); } catch (e) { /* already out */ } token = null; store.set('mdp_token', null); login(); },
+  pin: () => { pop(`<form id="pf"><h1>Change PIN</h1><label for="o1">Old PIN</label><input id="o1" type="password" inputmode="numeric" autocomplete="current-password" required><label for="o2">New PIN (6 to 10 digits)</label><input id="o2" type="password" inputmode="numeric" autocomplete="new-password" required><button class="btn full">Save new PIN</button></form>`); $('#pf').onsubmit = (e) => { e.preventDefault(); busy($('#pf button'), async () => { await call('changePin', { oldPin: $('#o1').value, newPin: $('#o2').value }); dlg.close(); token = null; store.set('mdp_token', null); login('PIN changed. Sign in with the new PIN, here and in the script.'); }); }; },
+  finish: async (d) => { await call('finish', { key: d.key }); toast('Saved. Your Admin will check it.'); await load(); },
+  range: () => { range = { from: $('#f').value, to: $('#t').value }; return load(); }, who: (d) => { tab = 'tasks'; filt = { q: '', status: '', owner: d.id }; return load(); }, open: (d) => openTask(d.key),
+  csv: () => { const q = (v) => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"', l = [['ID', 'Name', 'Role', 'Valid audio hours', 'Tasks done', 'From', 'To'], ...people.map((p) => [p.id, p.name, p.role, (p.sec / 3600).toFixed(4), p.tasks, range.from, range.to])].map((r) => r.map(q).join(',')).join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + l], { type: 'text/csv' })); a.download = `magic-data-hours-${range.from}-${range.to}.csv`; a.click(); },
+  res: async (d) => { await call('resolve', { row: Number(d.row), time: d.time }); await load(); }, chk: async () => { const r = (await call('checkLog')).result; pop(r.ok ? `<h1>The log is clean</h1><p>${r.lines} lines checked. Nobody edited or removed a line.</p>` : `<h1>The log was edited</h1><div class="err">A line was changed or removed near row ${r.row} of the Log tab. Open the Sheet's version history to see who did it.</div>`); },
+  ver: async (d) => { await call('verify', { key: d.key }); toast('Verified'); await openTask(d.key); load(); }, reo: async (d) => { await call('reopen', { key: d.key }); toast('Sent back for rework'); await openTask(d.key); load(); },
+  rpin: async (d, b) => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; return; } showPin(await call('resetPin', { id: d.id })); b.dataset.sure = ''; b.textContent = 'New PIN'; }, act: async (d) => { await call('updateEmployee', { id: d.id, active: !!d.v }); await load(); },
+};
+async function load() {
+  if (!token) return login(); if (!user) app.innerHTML = '<div class="card mut">Loading...</div>';
+  try { if (!user) { data = await call('me'); user = data.user; tab = user.role === 'Admin' ? 'team' : 'today'; } if (user.role === 'Admin') return await admin(); data = await call('me'); user = data.user; employee(); } catch (e) { if (!token) return; if (!user) app.innerHTML = `<div class="card"><div class="err">${esc(e.message)}</div><button class="btn full" data-do="load">Try again</button></div>`; else toast(e.message); }
+}
+load();
+</script>
+</body>
+</html>
