@@ -58,9 +58,11 @@ const chip = (s) => { const x = STAT[s] || ['', s]; return `<span class="chip ${
 function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, 4200); }
 async function call(action, d = {}) {
   let j; try { const r = await fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token, device: dev, ...d }) }); j = await r.json(); } catch (e) { throw new Error('No connection to the portal. Check the internet and try again.'); }
-  if (!j.ok) { if (j.code === 'auth') { token = null; store.set('mdp_token', null); login(j.error); } throw Object.assign(new Error(j.error), { code: j.code }); } return j;
+  if (!j.ok) { if (j.code === 'auth') { token = null; store.set('mdp_token', null); store.set('mdp_me', null); login(j.error); } throw Object.assign(new Error(j.error), { code: j.code }); } return j;
 }
-const busy = async (b, f) => { if (b) b.disabled = true; try { return await f(); } catch (e) { toast(e.message); } finally { if (b) b.disabled = false; } };
+const wait = (b) => { if (!b) return () => {}; const t = b.innerHTML, w = b.classList.contains('btn'); b.disabled = true; if (w) b.textContent = 'Please wait...'; return () => { b.disabled = false; if (w && b.textContent === 'Please wait...') b.innerHTML = t; }; };
+const busy = async (b, f) => { const end = wait(b); try { return await f(); } catch (e) { toast(e.message); } finally { end(); } };
+const fresh = () => { fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ action: 'refresh' }) }).catch(() => {}); }; // updates the sheet in the background
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const f = acts[b.dataset.do]; if (f) busy(b.tagName === 'BUTTON' ? b : null, () => f(b.dataset, b)); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
@@ -69,7 +71,7 @@ function login(msg, was) {
   document.body.classList.remove('wide'); user = null;
   app.innerHTML = `<form class="card" id="lf"><h1>Sign in</h1><div class="mut">Use your Magic Data ID and password.</div><label for="i">Magic Data ID or email</label><input id="i" autocomplete="username" autocapitalize="none" required><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required>${was ? '<label for="nm">Your own name</label><input id="nm" autocomplete="name" required>' : ''}${msg ? `<div class="err">${esc(msg)}</div>` : ''}<button class="btn full">Sign in</button></form><div class="note">Every task you open is saved under your name. Admins use their own ID and PIN.</div><p class="mut" style="text-align:center;margin-top:18px">Internal team portal. Not an official Magic Data website.</p>`;
   if (was) { $('#i').value = was.id; $('#p').value = was.pin; $('#nm').focus(); }
-  $('#lf').onsubmit = (e) => { e.preventDefault(); const b = $('#lf button'); b.disabled = true; const w = { id: $('#i').value, pin: $('#p').value }; call('login', { ...w, name: $('#nm') ? $('#nm').value : '' }).then((j) => { token = j.token; store.set('mdp_token', token); user = j.user; tab = user.role === 'Admin' ? 'team' : 'today'; load(); }).catch((x) => login(x.message, x.code === 'name' ? w : null)); };
+  $('#lf').onsubmit = (e) => { e.preventDefault(); const b = $('#lf button'); wait(b); const w = { id: $('#i').value, pin: $('#p').value }; call('login', { ...w, name: $('#nm') ? $('#nm').value : '' }).then((j) => { token = j.token; store.set('mdp_token', token); user = j.user; tab = user.role === 'Admin' ? 'team' : 'today'; if (j.me) { data = j.me; store.set('mdp_me', JSON.stringify(data)); employee(); } else load(); fresh(); }).catch((x) => login(x.message, x.code === 'name' ? w : null)); };
 }
 function idCard() { return `<div class="card row sp"><div class="row"><div class="av">${esc(user.name[0])}</div><div><h1>${esc(user.name)}</h1><span class="chip c-blue">ID ${esc(user.id)}</span> <span class="chip c-vio">${esc({ TR: 'Transcriber · TR', QA: 'Checker · QA' }[user.role] || user.role)}</span></div></div><div><button class="link" data-do="pin">Change PIN</button><button class="link" data-do="out">Sign out</button></div></div>`; }
 const tabs = (l) => `<div class="tabs">${l.map(([k, t]) => `<button data-do="tab" data-k="${k}" class="${tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
@@ -176,7 +178,7 @@ async function openTask(key) {
 }
 const acts = {
   tab: (d) => { tab = d.k; return user.role === 'Admin' ? load() : employee(); }, load: () => load(), close: () => dlg.close(),
-  out: async () => { try { await call('logout'); } catch (e) { /* already out */ } token = null; store.set('mdp_token', null); login(); },
+  out: async () => { try { await call('logout'); } catch (e) { /* already out */ } token = null; store.set('mdp_token', null); store.set('mdp_me', null); login(); },
   pin: () => { pop(`<form id="pf"><h1>Change PIN</h1><label for="o1">Old PIN</label><input id="o1" type="password" inputmode="numeric" autocomplete="current-password" required><label for="o2">New PIN (6 to 10 digits)</label><input id="o2" type="password" inputmode="numeric" autocomplete="new-password" required><button class="btn full">Save new PIN</button></form>`); $('#pf').onsubmit = (e) => { e.preventDefault(); busy($('#pf button'), async () => { await call('changePin', { oldPin: $('#o1').value, newPin: $('#o2').value }); dlg.close(); token = null; store.set('mdp_token', null); login('PIN changed. Sign in with the new PIN, here and in the script.'); }); }; },
   jone: (d) => jOne(d.id), jrec: () => jRec(), jview: () => { window.open('join', '_blank'); },
   jcopy: async () => { try { await navigator.clipboard.writeText($('#jl').value); toast('Link copied'); } catch (e) { $('#jl').select(); toast('Press Ctrl+C to copy'); } },
@@ -206,8 +208,13 @@ const acts = {
   rpin: async (d, b) => { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; return; } showPin(await call('resetPin', { id: d.id })); b.dataset.sure = ''; b.textContent = 'New PIN'; }, act: async (d) => { await call('updateEmployee', { id: d.id, active: !!d.v }); await load(); },
 };
 async function load() {
-  if (!token) return login(); if (!user) app.innerHTML = '<div class="card mut">Loading...</div>';
-  try { if (!user) { data = await call('me'); user = data.user; tab = user.role === 'Admin' ? 'team' : 'today'; } if (user.role === 'Admin') return await admin(); data = await call('me'); user = data.user; employee(); } catch (e) { if (!token) return; if (!user) app.innerHTML = `<div class="card"><div class="err">${esc(e.message)}</div><button class="btn full" data-do="load">Try again</button></div>`; else toast(e.message); }
+  if (!token) return login();
+  if (!user) { try { const old = JSON.parse(store.get('mdp_me')); if (old && old.user) { data = old; user = old.user; tab = 'today'; employee(); } } catch (e) { /* nothing kept */ } if (!user) app.innerHTML = '<div class="card mut">Loading...</div>'; } // the last seen page first, then the new one
+  try {
+    if (user && user.role === 'Admin') return await admin();
+    const d = await call('me'), first = !user; data = d; user = d.user; if (first) tab = user.role === 'Admin' ? 'team' : 'today';
+    if (user.role === 'Admin') return await admin(); store.set('mdp_me', JSON.stringify(data)); employee(); fresh();
+  } catch (e) { if (!token) return; if (!user) app.innerHTML = `<div class="card"><div class="err">${esc(e.message)}</div><button class="btn full" data-do="load">Try again</button></div>`; else toast(e.message); }
 }
 load();
 </script>
